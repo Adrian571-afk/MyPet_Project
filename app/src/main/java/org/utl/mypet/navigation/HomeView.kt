@@ -22,7 +22,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.utl.mypet.data.remote.RetrofitInstance
 import org.utl.mypet.data.repository.RazaRepository
-import org.utl.mypet.screens.CartillaVacunacionScreen
 import org.utl.mypet.screens.MascotasScreen
 import org.utl.mypet.screens.RazasScreen
 import org.utl.mypet.ui.theme.Verde40
@@ -48,7 +47,7 @@ fun HomeView() {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 20.dp, vertical = 14.dp)
+                    .padding(start = 20.dp, end = 20.dp, top = 40.dp, bottom = 8.dp)
             ) {
                 Text("MyPet", color = Verde40, fontSize = 28.sp, fontWeight = FontWeight.Bold)
                 Text("Cuida e identifica a tus mascotas", style = MaterialTheme.typography.bodyMedium)
@@ -74,12 +73,6 @@ fun HomeView() {
                     icon = { Text("📝") },
                     label = { Text("Registros") }
                 )
-                NavigationBarItem(
-                    selected = selectedTab == 3,
-                    onClick = { selectedTab = 3 },
-                    icon = { Text("💉") },
-                    label = { Text("Vacuncación") }
-                )
             }
         }
     ) { innerPadding ->
@@ -100,7 +93,6 @@ fun HomeView() {
                 onEliminar = { mascotaViewModel.eliminar(it) },
                 modifier = Modifier.padding(innerPadding)
             )
-            3 -> CartillaVacunacionScreen()
         }
     }
 }
